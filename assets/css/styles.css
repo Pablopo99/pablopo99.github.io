@@ -1,7 +1,7 @@
 /* Estilos del CV — rediseño de diciembre de 2026
 
    Papel neutro, tinta y verde petróleo, con un único acento amarillo
-   reservado para las llamadas a la acción y las etiquetas de estado. La portada y el contacto son bandas de color pleno que
+   reservado para las llamadas a la acción. La portada y el contacto son bandas de color pleno que
    abren y cierran el documento. */
 
 /* ==========================================================================
@@ -907,17 +907,6 @@ a:hover {
   font-family: var(--fuente-titulo);
   font-size: var(--escala-2);
   color: var(--color-texto-suave);
-}
-
-.proyecto__estado {
-  padding: 0.2em 0.75em;
-  border-radius: 999px;
-  background-color: var(--color-marcador);
-  color: var(--color-marcador-texto);
-  font-family: var(--fuente-titulo);
-  font-size: var(--escala-1);
-  font-weight: 700;
-  line-height: 1.5;
 }
 
 .proyecto__detalle {
