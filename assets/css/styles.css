@@ -1,25 +1,31 @@
-/* Estilos del CV */
+/* Estilos del CV — rediseño de diciembre de 2026
+
+   Idea: un consultor subraya la evidencia. Papel neutro, tinta y verde
+   petróleo; un único color de rotulador (amarillo marcador) reservado para
+   lo que se quiere que el lector recuerde: los logros de cada puesto y el
+   proyecto en curso. La portada y el contacto son bandas de color pleno que
+   abren y cierran el documento. */
 
 /* ==========================================================================
    1. Tipografias servidas desde el propio proyecto
    ========================================================================== */
 
-/* Spectral 600: titulares. Subconjunto latin. */
+/* Schibsted Grotesk variable 400-900: titulares, navegacion y datos. */
 @font-face {
-  font-family: "Spectral";
+  font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("../fonts/spectral-latin-600.woff2") format("woff2");
+  src: url("../fonts/schibsted-grotesk-latin-variable.woff2") format("woff2");
 }
 
-/* Libre Franklin variable 400-700: cuerpo, etiquetas y datos. Subconjunto latin. */
+/* Source Serif 4 variable 200-900: texto de lectura. */
 @font-face {
-  font-family: "Libre Franklin";
+  font-family: "Source Serif 4";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/libre-franklin-latin-variable.woff2") format("woff2");
+  src: url("../fonts/source-serif-4-latin-variable.woff2") format("woff2");
 }
 
 /* ==========================================================================
@@ -29,32 +35,43 @@
 :root {
   color-scheme: light;
 
-  /* Color: azul profundo sobre blanco */
-  --color-fondo: #FFFFFF;        /* Blanco papel */
-  --color-superficie: #F2F5F9;   /* Bruma */
-  --color-texto: #0F2338;        /* Tinta */
-  --color-texto-suave: #4E5F72;  /* Pizarra */
-  --color-acento: #0F4C7A;       /* Azul Villanueva */
-  /* Filete decorativo. Contraste 1.5:1 contra el fondo: sirve para separadores
-     y reglas tipograficas, NUNCA como borde de un control interactivo
-     (boton, campo, conmutador). Para eso, --color-texto-suave o --color-acento. */
-  --color-borde: #CBD4DF;
+  /* Color */
+  --color-fondo: #F6F7F5;        /* Papel */
+  --color-superficie: #E9EFED;   /* Niebla */
+  --color-texto: #13232B;        /* Tinta */
+  --color-texto-suave: #4A5D63;  /* Pizarra */
+  --color-acento: #0E4F55;       /* Petróleo */
+  /* Filete decorativo: separadores y reglas, nunca borde de un control. */
+  --color-borde: #CBD6D3;
+  --color-marcador: #F2C94C;     /* Rotulador */
+  --color-marcador-texto: #13232B;
+  /* Bandas de color pleno (portada y contacto) */
+  --color-banda: #0E4F55;
+  --color-banda-texto: #EEF4F2;
+  --color-banda-suave: #B5CDCA;
+  /* Trazo del rotulador sobre la evidencia */
+  --marcador-trazo: linear-gradient(
+    transparent 8%,
+    var(--color-marcador) 8%,
+    var(--color-marcador) 92%,
+    transparent 92%
+  );
 
   /* Tipografia */
-  --fuente-titulo: "Spectral", ui-serif, Georgia, "Times New Roman", serif;
-  --fuente-cuerpo: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-titulo: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fuente-cuerpo: "Source Serif 4", ui-serif, Georgia, "Times New Roman", serif;
 
-  /* Escala tipografica, de menor a mayor.
-     1 etiquetas y pie, 2 texto secundario, 3 cuerpo,
-     4 subtitulo, 5 titulo de seccion, 6 titular principal */
+  /* Escala tipografica (aprox. razon 1.25 en el cuerpo, mas amplia arriba).
+     1 datos y pie, 2 secundario, 3 cuerpo, 4 subtitulo,
+     5 titulo de seccion, 6 titular principal */
   --escala-1: 0.8125rem;
   --escala-2: 0.9375rem;
-  --escala-3: 1.0625rem;
-  --escala-4: clamp(1.25rem, 1.06rem + 0.8vw, 1.5rem);
-  --escala-5: clamp(1.75rem, 1.4rem + 1.45vw, 2.25rem);
-  --escala-6: clamp(2.5rem, 1.85rem + 2.9vw, 3.75rem);
+  --escala-3: 1.125rem;
+  --escala-4: clamp(1.25rem, 1.08rem + 0.7vw, 1.5rem);
+  --escala-5: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --escala-6: clamp(3rem, 1.6rem + 6vw, 7rem);
 
-  /* Espaciado, de menor a mayor. El 8 separa secciones. */
+  /* Espaciado. El 8 separa secciones. */
   --espacio-1: 0.25rem;
   --espacio-2: 0.5rem;
   --espacio-3: 0.75rem;
@@ -64,33 +81,52 @@
   --espacio-7: 4rem;
   --espacio-8: 7rem;
 
-  /* Medida: columna de texto mas margen de etiquetas */
-  --ancho-maximo: 64rem;
+  --ancho-maximo: 72rem;
+  --alto-cabecera: 3.75rem;
 }
 
-/* Tema oscuro elegido a mano. Solo cambian los tokens de color. */
+/* Tema oscuro: solo cambian los tokens de color. */
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --color-fondo: #0C1826;        /* Noche */
-  --color-superficie: #132638;   /* Noche elevada */
-  --color-texto: #E9EEF4;        /* Lino */
-  --color-texto-suave: #A6B6C6;  /* Pizarra clara */
-  --color-acento: #8CBCE8;       /* Azul Villanueva claro */
-  --color-borde: #2A3F55;        /* Filete nocturno */
+  --color-fondo: #0C1719;
+  --color-superficie: #14262A;
+  --color-texto: #E4ECEA;
+  --color-texto-suave: #9FB3B0;
+  --color-acento: #7CC9C1;
+  --color-borde: #26393D;
+  --color-banda: #0E3F44;
+  --color-banda-texto: #EEF4F2;
+  --color-banda-suave: #A9C6C2;
+  /* De noche el rotulador es un trazo bajo y translucido: el texto sigue
+     siendo claro y legible encima. */
+  --marcador-trazo: linear-gradient(
+    transparent 55%,
+    rgb(242 201 76 / 0.38) 55%,
+    rgb(242 201 76 / 0.38) 92%,
+    transparent 92%
+  );
 }
 
-/* Tema oscuro del sistema, salvo que se haya elegido el claro a mano. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
     color-scheme: dark;
 
-    --color-fondo: #0C1826;
-    --color-superficie: #132638;
-    --color-texto: #E9EEF4;
-    --color-texto-suave: #A6B6C6;
-    --color-acento: #8CBCE8;
-    --color-borde: #2A3F55;
+    --color-fondo: #0C1719;
+    --color-superficie: #14262A;
+    --color-texto: #E4ECEA;
+    --color-texto-suave: #9FB3B0;
+    --color-acento: #7CC9C1;
+    --color-borde: #26393D;
+    --color-banda: #0E3F44;
+    --color-banda-texto: #EEF4F2;
+    --color-banda-suave: #A9C6C2;
+    --marcador-trazo: linear-gradient(
+      transparent 55%,
+      rgb(242 201 76 / 0.38) 55%,
+      rgb(242 201 76 / 0.38) 92%,
+      transparent 92%
+    );
   }
 }
 
@@ -112,21 +148,32 @@ p, figure, blockquote, dl, dd, ul, ol {
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Las anclas del menu no quedan tapadas por la cabecera fija. */
+  scroll-padding-top: calc(var(--alto-cabecera) + var(--espacio-4));
 }
+
+/* No usamos `scroll-behavior: smooth`: en macOS interfiere con el rebote
+   elastico al final de la pagina (ver historial del proyecto). */
 
 body {
   background-color: var(--color-fondo);
   color: var(--color-texto);
   font-family: var(--fuente-cuerpo);
   font-size: var(--escala-3);
-  line-height: 1.65;
+  font-optical-sizing: auto;
+  line-height: 1.7;
+  overflow-x: clip;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--fuente-titulo);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.15;
   text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img {
@@ -140,6 +187,11 @@ img {
   outline-offset: 3px;
 }
 
+::selection {
+  background: var(--color-marcador);
+  color: var(--color-marcador-texto);
+}
+
 /* ==========================================================================
    4. Movimiento reducido
    ========================================================================== */
@@ -149,9 +201,10 @@ img {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -162,16 +215,16 @@ img {
 a {
   color: var(--color-acento);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 
-/* No usamos `scroll-behavior: smooth` global: en macOS interfiere con el
-   rebote elástico al final de la página y deja el último bloque (los botones
-   de descarga del pie) sin poder asentarse a la vista. El menú de anclas
-   salta de forma nativa, que es accesible y predecible. */
+a:hover {
+  text-decoration-thickness: 2px;
+}
 
-/* Visible solo para lectores de pantalla. */
-.visualmente-oculto {
+.visualmente-oculto,
+.solo-impresion,
+.contacto__correo-direccion {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -183,16 +236,16 @@ a {
   border: 0;
 }
 
-/* Primer elemento enfocable del documento. */
 .saltar {
   position: absolute;
   top: var(--espacio-2);
   left: var(--espacio-2);
-  z-index: 10;
-  transform: translateY(calc(-100% - var(--espacio-4)));
+  z-index: 30;
+  transform: translateY(calc(-100% - var(--espacio-6)));
   padding: var(--espacio-2) var(--espacio-4);
   background-color: var(--color-fondo);
   border: 1px solid var(--color-texto-suave);
+  font-family: var(--fuente-titulo);
   font-size: var(--escala-2);
   text-decoration: none;
 }
@@ -201,7 +254,6 @@ a {
   transform: translateY(0);
 }
 
-/* Ancho comun: la columna del contenido mas el margen de etiquetas. */
 .cabecera__interior,
 .inicio,
 .seccion {
@@ -210,26 +262,44 @@ a {
   padding-inline: var(--espacio-5);
 }
 
+/* Banda de color a todo el ancho de la ventana sin envoltorios extra: una
+   sombra enorme pinta el fondo y el clip-path la recorta en vertical. */
+.inicio,
+#contacto {
+  background-color: var(--color-banda);
+  box-shadow: 0 0 0 100vmax var(--color-banda);
+  clip-path: inset(0 -100vmax);
+  color: var(--color-banda-texto);
+}
+
 /* ==========================================================================
    6. Cabecera y navegacion
    ========================================================================== */
 
 .cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: color-mix(in srgb, var(--color-fondo) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-borde);
-  background-color: var(--color-fondo);
 }
 
 .cabecera__interior {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espacio-3) var(--espacio-5);
-  padding-block: var(--espacio-3);
+  gap: 0 var(--espacio-5);
+  min-height: var(--alto-cabecera);
+  padding-block: var(--espacio-2);
 }
 
 .cabecera__marca {
   font-family: var(--fuente-titulo);
   font-size: var(--escala-3);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--color-texto);
   text-decoration: none;
 }
@@ -237,28 +307,40 @@ a {
 .navegacion {
   flex: 1 1 100%;
   order: 3;
+  /* En movil, una sola fila desplazable en lugar de dos lineas. */
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--espacio-5) * -1);
+  padding-inline: var(--espacio-5);
+}
+
+.navegacion::-webkit-scrollbar {
+  display: none;
 }
 
 .navegacion__lista {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-2) var(--espacio-4);
+  gap: var(--espacio-1);
   margin: 0;
-  padding: 0;
+  padding: var(--espacio-1) 0;
   list-style: none;
-  font-size: var(--escala-1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-2);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .navegacion__lista a {
+  display: block;
+  padding: var(--espacio-1) var(--espacio-3);
+  border-radius: 999px;
   color: var(--color-texto-suave);
   text-decoration: none;
 }
 
 .navegacion__lista a:hover {
-  color: var(--color-acento);
-  text-decoration: underline;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
 }
 
 .controles {
@@ -268,47 +350,55 @@ a {
   margin-left: auto;
 }
 
+/* Idioma: un unico control segmentado. */
 .conmutador {
   display: flex;
-  gap: var(--espacio-1);
+  padding: 3px;
+  border: 1px solid var(--color-texto-suave);
+  border-radius: 999px;
 }
 
-/* El borde usa --color-texto-suave, no --color-borde: es un control. */
 .conmutador__boton {
-  min-height: 2.25rem;
+  min-height: 2rem;
   min-width: 2.5rem;
-  padding: var(--espacio-1) var(--espacio-3);
-  border: 1px solid var(--color-texto-suave);
+  padding: 0 var(--espacio-3);
+  border: 0;
+  border-radius: 999px;
   background-color: transparent;
   color: var(--color-texto);
-  font-family: var(--fuente-cuerpo);
+  font-family: var(--fuente-titulo);
   font-size: var(--escala-1);
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .conmutador__boton:hover {
-  border-color: var(--color-acento);
   color: var(--color-acento);
 }
 
-.conmutador__boton[aria-pressed="true"] {
-  background-color: var(--color-acento);
-  border-color: var(--color-acento);
+.conmutador .conmutador__boton[aria-pressed="true"] {
+  background-color: var(--color-texto);
   color: var(--color-fondo);
 }
 
+/* Tema: boton redondo independiente. */
 .conmutador__boton--tema {
-  font-size: var(--escala-2);
+  min-width: 2.375rem;
+  min-height: 2.375rem;
+  padding: 0;
+  border: 1px solid var(--color-texto-suave);
+  font-size: var(--escala-3);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 56rem) {
   .navegacion {
     flex: 1 1 auto;
     order: 0;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
   }
 
   .navegacion__lista {
@@ -321,26 +411,66 @@ a {
    ========================================================================== */
 
 .boton {
-  display: inline-block;
-  padding: var(--espacio-3) var(--espacio-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 2px solid var(--color-acento);
+  border-radius: 999px;
   background-color: var(--color-acento);
-  border: 1px solid var(--color-acento);
   color: var(--color-fondo);
+  font-family: var(--fuente-titulo);
   font-size: var(--escala-2);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
   text-decoration: none;
   touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .boton:hover {
-  text-decoration: underline;
+  background-color: var(--color-texto);
+  border-color: var(--color-texto);
 }
 
 .boton--secundario {
   background-color: transparent;
   border-color: var(--color-texto-suave);
   color: var(--color-texto);
+}
+
+.boton--secundario:hover {
+  background-color: var(--color-texto);
+  border-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+/* Dentro de las bandas de color: el principal es el rotulador. */
+.inicio .boton,
+#contacto .boton {
+  background-color: var(--color-marcador);
+  border-color: var(--color-marcador);
+  color: var(--color-marcador-texto);
+}
+
+.inicio .boton:hover,
+#contacto .boton:hover {
+  background-color: var(--color-banda-texto);
+  border-color: var(--color-banda-texto);
+}
+
+.inicio .boton--secundario,
+#contacto .boton--secundario {
+  background-color: transparent;
+  border-color: var(--color-banda-suave);
+  color: var(--color-banda-texto);
+}
+
+.inicio .boton--secundario:hover,
+#contacto .boton--secundario:hover {
+  background-color: var(--color-banda-texto);
+  border-color: var(--color-banda-texto);
+  color: var(--color-banda);
 }
 
 /* ==========================================================================
@@ -350,83 +480,118 @@ a {
 .inicio {
   display: grid;
   gap: var(--espacio-6);
-  padding-block: var(--espacio-7);
+  padding-block: var(--espacio-7) var(--espacio-7);
 }
 
 .inicio__nombre {
   font-size: var(--escala-6);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  /* Nombre y apellido en lineas propias en cualquier ancho. */
+  max-width: 6ch;
+  text-wrap: wrap;
 }
 
 .inicio__cargo {
-  margin-top: var(--espacio-3);
+  margin-top: var(--espacio-5);
+  padding-top: var(--espacio-4);
+  border-top: 3px solid var(--color-marcador);
+  max-width: 30rem;
+  font-family: var(--fuente-titulo);
   font-size: var(--escala-4);
-  color: var(--color-acento);
+  font-weight: 600;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
 .inicio__propuesta {
-  max-width: 34rem;
+  max-width: 36rem;
   margin-top: var(--espacio-4);
-  font-size: var(--escala-3);
-  color: var(--color-texto-suave);
+  color: var(--color-banda-suave);
 }
 
 .inicio__acciones {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espacio-3);
-  margin-top: var(--espacio-5);
+  margin-top: var(--espacio-6);
 }
 
+/* En movil el retrato va primero y pequeño, para que no quede enterrado
+   bajo el texto; en escritorio pasa a la derecha. */
 .inicio__retrato {
-  max-width: 15rem;
+  order: -1;
+  max-width: 7.5rem;
 }
 
 .inicio__retrato img {
-  border: 1px solid var(--color-borde);
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
 @media (min-width: 48rem) {
   .inicio {
-    grid-template-columns: minmax(0, 1fr) 15rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+    align-items: end;
     gap: var(--espacio-7);
-    padding-block: var(--espacio-8);
+    padding-block: var(--espacio-8) var(--espacio-7);
   }
 
   .inicio__retrato {
+    order: 0;
     max-width: none;
   }
 }
 
+/* Unica secuencia de entrada de la pagina: la portada se compone al cargar. */
+@keyframes asomar {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+
+.inicio__nombre,
+.inicio__cargo,
+.inicio__propuesta,
+.inicio__acciones,
+.inicio__retrato {
+  animation: asomar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.inicio__cargo { animation-delay: 0.15s; }
+.inicio__propuesta { animation-delay: 0.25s; }
+.inicio__acciones { animation-delay: 0.35s; }
+.inicio__retrato { animation-delay: 0.1s; }
+
 /* ==========================================================================
-   9. Estructura de seccion: etiqueta colgada mas columna de texto
+   9. Estructura de seccion: titulo colgado y fijo, columna de lectura
    ========================================================================== */
 
 .seccion {
   display: grid;
-  gap: var(--espacio-4);
+  gap: var(--espacio-5);
   padding-block: var(--espacio-7);
+}
+
+.seccion + .seccion:not(#contacto) {
   border-top: 1px solid var(--color-borde);
 }
 
-.seccion--ultima {
-  padding-bottom: var(--espacio-8);
-}
-
 .seccion__titulo {
-  font-family: var(--fuente-cuerpo);
-  font-size: var(--escala-1);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--color-texto-suave);
+  font-size: var(--escala-5);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-texto);
 }
 
 .seccion__cuerpo {
-  max-width: 40rem;
+  max-width: 42rem;
 }
 
 .seccion__cuerpo > p + p {
@@ -435,30 +600,31 @@ a {
 
 .parrafo-destacado {
   font-size: var(--escala-4);
-  font-family: var(--fuente-titulo);
-  line-height: 1.35;
-  text-wrap: pretty;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-acento);
 }
 
 .subtitulo {
   margin-top: var(--espacio-6);
-  font-size: var(--escala-1);
-  font-family: var(--fuente-cuerpo);
+  font-size: var(--escala-4);
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-texto-suave);
+  letter-spacing: -0.01em;
+  color: var(--color-texto);
 }
 
 @media (min-width: 60rem) {
   .seccion {
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: var(--espacio-6);
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--espacio-7);
     padding-block: var(--espacio-8);
   }
 
+  /* El titulo acompaña la lectura mientras se recorre la seccion. */
   .seccion__etiqueta {
-    padding-top: var(--espacio-1);
+    position: sticky;
+    top: calc(var(--alto-cabecera) + var(--espacio-6));
+    align-self: start;
   }
 }
 
@@ -474,94 +640,163 @@ a {
   list-style: none;
 }
 
+.area {
+  padding-top: var(--espacio-4);
+  border-top: 3px solid var(--color-acento);
+}
+
 .area__titulo {
   font-size: var(--escala-4);
+  letter-spacing: -0.01em;
 }
 
 .area__texto {
   margin-top: var(--espacio-2);
-  font-size: var(--escala-2);
   color: var(--color-texto-suave);
 }
 
 @media (min-width: 48rem) {
   .areas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--espacio-6) var(--espacio-5);
+    gap: var(--espacio-6) var(--espacio-6);
   }
 }
 
 /* ==========================================================================
-   11. Trayectoria
+   11. Trayectoria: linea de tiempo
    ========================================================================== */
 
+/* El riel vertical une los puestos; cada puesto cuelga de un nodo. */
+.linea-tiempo {
+  position: relative;
+  padding-left: var(--espacio-6);
+}
+
+.linea-tiempo::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: 0.4375rem;
+  width: 2px;
+  background: linear-gradient(var(--color-acento), var(--color-borde) 70%);
+}
+
 .puesto {
-  padding-top: var(--espacio-5);
+  position: relative;
 }
 
 .puesto + .puesto {
-  margin-top: var(--espacio-5);
-  border-top: 1px solid var(--color-borde);
+  margin-top: var(--espacio-7);
+}
+
+.puesto::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  left: calc(var(--espacio-6) * -1);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-acento);
+  border-radius: 50%;
+  background: var(--color-fondo);
+}
+
+/* El puesto actual: nodo relleno. */
+.puesto:first-child::before {
+  background: var(--color-acento);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-acento) 20%, transparent);
 }
 
 .puesto__fechas {
-  font-size: var(--escala-1);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-texto-suave);
-}
-
-.puesto__cargo {
-  margin-top: var(--espacio-2);
-  font-size: var(--escala-4);
-}
-
-.puesto__cargo--compacto {
-  font-size: var(--escala-3);
   font-family: var(--fuente-titulo);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.puesto__empresa {
-  margin-top: var(--espacio-1);
   font-size: var(--escala-2);
   font-weight: 600;
   color: var(--color-acento);
 }
 
-/* Logotipo de empresa: se pinta con currentColor a través de una máscara,
-   así queda monocromo y sigue el tema (claro/oscuro) sin reglas extra. La
-   proporción de cada logo se fija con aspect-ratio en su atributo style. */
+.puesto__cargo {
+  margin-top: var(--espacio-1);
+  font-size: var(--escala-4);
+  letter-spacing: -0.01em;
+}
+
+.puesto__cargo--compacto {
+  font-size: var(--escala-3);
+  line-height: 1.3;
+}
+
+.puesto__empresa {
+  margin-top: var(--espacio-1);
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-2);
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+
+.puesto > .puesto__empresa {
+  margin-bottom: var(--espacio-4);
+}
+
+.puesto p + p {
+  margin-top: var(--espacio-3);
+}
+
+/* Logotipo monocromo: se pinta con el color del texto a traves de una
+   mascara y sigue el tema solo. La proporcion va en el atributo style. */
 .puesto__logo {
   display: block;
   height: 1.5rem;
   width: auto;
-  margin-bottom: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
   background: var(--color-texto);
   -webkit-mask: var(--logo) left center / contain no-repeat;
           mask: var(--logo) left center / contain no-repeat;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-/* Los logos cuadrados (icono, 1:1) se agrandan un poco para tener la misma
-   presencia visual que los logotipos de texto, más anchos. */
 .puesto__logo--icono {
   height: 2rem;
 }
 
-/* Prácticas universitarias plegadas: el resumen muestra el título, una fila de
-   logos (preview) y el signo +/–; al abrir se ven las prácticas en detalle. */
+/* Evidencia: la frase de logro, subrayada con rotulador. Es un elemento en
+   linea para que el trazo siga cada renglon; se dibuja de izquierda a
+   derecha, renglon a renglon, cuando el puesto entra en pantalla. */
+.puesto > p:nth-last-child(2) {
+  margin-bottom: var(--espacio-4);
+}
+
+.puesto__evidencia {
+  display: inline;
+  padding-inline: 0.15em;
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-3);
+  font-weight: 600;
+  line-height: 1.75;
+  background-image: var(--marcador-trazo);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: background-size 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s;
+}
+
+html.js .puesto[data-revelar]:not(.es-visible) .puesto__evidencia {
+  background-size: 0% 100%;
+}
+
+/* Practicas universitarias plegadas. */
 .practicas {
-  margin-top: var(--espacio-6);
+  margin-top: var(--espacio-7);
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  background-color: var(--color-superficie);
 }
 
 .practicas__resumen {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--espacio-3) var(--espacio-4);
+  gap: var(--espacio-3) var(--espacio-5);
+  padding: var(--espacio-4) var(--espacio-5);
   cursor: pointer;
   list-style: none;
 }
@@ -570,19 +805,9 @@ a {
   display: none;
 }
 
-.practicas__resumen::after {
-  content: "+";
-  margin-inline-start: auto;
-  color: var(--color-acento);
-  font-weight: 600;
-}
-
-.practicas[open] > .practicas__resumen::after {
-  content: "–";
-}
-
 .practicas__titulo {
   margin-top: 0;
+  font-size: var(--escala-3);
 }
 
 .practicas__logos {
@@ -593,35 +818,27 @@ a {
 
 .practicas__logo {
   display: inline-block;
-  height: 1.25rem;
+  height: 1.2rem;
   width: auto;
   background: var(--color-texto);
   -webkit-mask: var(--logo) center / contain no-repeat;
           mask: var(--logo) center / contain no-repeat;
-  opacity: 0.85;
-}
-
-.puesto p + p {
-  margin-top: var(--espacio-3);
-}
-
-.puesto__evidencia {
-  padding-left: var(--espacio-4);
-  border-left: 2px solid var(--color-borde);
-  font-size: var(--escala-2);
-  color: var(--color-texto-suave);
+  opacity: 0.7;
 }
 
 .puestos-compactos {
-  margin: var(--espacio-4) 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 0 var(--espacio-5) var(--espacio-5);
   list-style: none;
+}
+
+.puesto-compacto {
+  padding-top: var(--espacio-5);
+  border-top: 1px solid var(--color-borde);
 }
 
 .puesto-compacto + .puesto-compacto {
   margin-top: var(--espacio-5);
-  padding-top: var(--espacio-5);
-  border-top: 1px solid var(--color-borde);
 }
 
 .puesto-compacto p + p,
@@ -635,65 +852,254 @@ a {
 }
 
 .puesto-compacto > .puesto__empresa + p {
-  margin-top: var(--espacio-2);
+  margin-top: var(--espacio-3);
+}
+
+/* Signo de abrir/cerrar comun a los desplegables: un + que gira a x. */
+.practicas__resumen::after,
+.proyecto__resumen::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-inline-start: auto;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--color-acento);
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.practicas[open] > .practicas__resumen::after,
+.proyecto[open] > .proyecto__resumen::after {
+  transform: rotate(45deg);
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border-color: var(--color-acento);
+}
+
+.practicas__resumen:hover::after,
+.proyecto__resumen:hover::after {
+  background-color: var(--color-superficie);
 }
 
 /* ==========================================================================
-   12. Formacion y certificaciones
+   12. Proyectos e impacto social
    ========================================================================== */
 
-.formacion__centro {
-  margin-top: var(--espacio-2);
-  font-size: var(--escala-3);
+.proyectos__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3) var(--espacio-4);
+  margin-top: var(--espacio-4);
+  margin-bottom: var(--espacio-6);
+}
+
+.proyecto {
+  border-top: 1px solid var(--color-borde);
+}
+
+.proyecto:last-of-type {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.proyecto__resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2) var(--espacio-4);
+  padding-block: var(--espacio-5);
+  cursor: pointer;
+  list-style: none;
+}
+
+.proyecto__resumen::-webkit-details-marker {
+  display: none;
+}
+
+.proyecto__icono {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-superficie);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.proyecto__nombre {
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-4);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.proyecto__fecha {
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-2);
+  color: var(--color-texto-suave);
+}
+
+.proyecto__estado {
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  background-color: var(--color-marcador);
+  color: var(--color-marcador-texto);
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-1);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.proyecto__detalle {
+  padding-bottom: var(--espacio-6);
+}
+
+.proyecto__detalle > p + p {
+  margin-top: var(--espacio-3);
+}
+
+.proyecto__meta {
+  font-size: var(--escala-2);
+  color: var(--color-texto-suave);
+}
+
+.proyecto__enlace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-3) var(--espacio-5);
+  font-family: var(--fuente-titulo);
   font-weight: 600;
 }
 
-.titulaciones {
-  margin: var(--espacio-2) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--color-texto-suave);
-}
-
-.titulaciones li + li {
-  margin-top: var(--espacio-1);
-}
-
-.titulaciones li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--espacio-2);
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.titulaciones__fecha {
-  font-size: var(--escala-1);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.formacion__nota {
-  margin-top: var(--espacio-2);
-  font-size: var(--escala-1);
-  color: var(--color-texto-suave);
-}
-
-.certificados {
+.proyecto__fotos {
   display: grid;
-  gap: var(--espacio-4);
+  grid-template-columns: 3fr 2fr;
+  gap: var(--espacio-3);
+  margin: var(--espacio-5) 0 var(--espacio-4);
+}
+
+.proyecto__fotos img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--color-superficie);
+}
+
+@media (max-width: 560px) {
+  .proyecto__fotos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enlaces representados por su logotipo (Instagram, LinkedIn, correo). */
+.icono-social {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 50%;
+  color: var(--color-acento);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.icono-social svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+  display: block;
+}
+
+.icono-social:hover,
+.icono-social:focus-visible {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-fondo);
+}
+
+/* ==========================================================================
+   13. Formacion y certificaciones
+   ========================================================================== */
+
+.seccion__cuerpo > .subtitulo:first-child {
+  margin-top: 0;
+}
+
+.formacion__centro {
+  margin-top: var(--espacio-2);
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-2);
+  font-weight: 600;
+  color: var(--color-acento);
+}
+
+.titulaciones {
   margin: var(--espacio-4) 0 0;
   padding: 0;
   list-style: none;
 }
 
+.titulaciones li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: var(--espacio-3);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.titulaciones li:first-child {
+  border-top: 1px solid var(--color-borde);
+}
+
+.titulaciones__fecha {
+  font-family: var(--fuente-titulo);
+  font-size: var(--escala-2);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-suave);
+  white-space: nowrap;
+}
+
+.formacion__nota {
+  margin-top: var(--espacio-3);
+  font-size: var(--escala-2);
+  color: var(--color-texto-suave);
+}
+
+.cert-grupo__titulo {
+  margin-top: var(--espacio-6);
+  font-size: var(--escala-2);
+  font-weight: 700;
+  color: var(--color-acento);
+}
+
+.certificados {
+  display: grid;
+  gap: var(--espacio-4);
+  margin: var(--espacio-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .certificado {
-  padding-left: var(--espacio-4);
-  border-left: 1px solid var(--color-borde);
+  padding: var(--espacio-4) 0 0;
+  border-top: 1px solid var(--color-borde);
 }
 
 .certificado__nombre {
+  font-family: var(--fuente-titulo);
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .certificado__emisor,
@@ -703,41 +1109,34 @@ a {
   color: var(--color-texto-suave);
 }
 
-.cert-grupo__titulo {
-  margin-top: var(--espacio-5);
-  font-size: var(--escala-2);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-texto);
-}
-
 @media (min-width: 48rem) {
   .certificados {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--espacio-5);
+    gap: var(--espacio-5) var(--espacio-6);
   }
 }
 
 /* ==========================================================================
-   13. Idiomas
+   14. Idiomas
    ========================================================================== */
 
 .idiomas {
   display: grid;
-  gap: var(--espacio-3);
   margin-bottom: var(--espacio-5);
+  border-top: 1px solid var(--color-borde);
 }
 
 .idioma {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr);
   gap: var(--espacio-3);
-  padding-bottom: var(--espacio-3);
+  padding-block: var(--espacio-3);
   border-bottom: 1px solid var(--color-borde);
 }
 
 .idioma dt {
-  font-weight: 600;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
 }
 
 .idioma dd {
@@ -745,72 +1144,84 @@ a {
 }
 
 /* ==========================================================================
-   14. Contacto
+   15. Contacto: banda de cierre
    ========================================================================== */
 
-.contacto {
-  margin: var(--espacio-5) 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--escala-3);
+#contacto {
+  padding-block: var(--espacio-7);
 }
 
-.contacto li + li {
-  margin-top: var(--espacio-2);
+#contacto .seccion__titulo {
+  font-size: var(--escala-6);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--color-banda-texto);
+}
+
+.contacto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacto--iconos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+#contacto .icono-social {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-color: var(--color-banda-suave);
+  color: var(--color-banda-texto);
+}
+
+#contacto .icono-social:hover,
+#contacto .icono-social:focus-visible {
+  background-color: var(--color-marcador);
+  border-color: var(--color-marcador);
+  color: var(--color-marcador-texto);
+}
+
+#contacto :focus-visible {
+  outline-color: var(--color-marcador);
+}
+
+.contacto--iconos li:last-child {
+  margin-inline-start: var(--espacio-2);
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  color: var(--color-banda-suave);
 }
 
 .contacto__descargas {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espacio-3);
-  margin-top: var(--espacio-5);
+  margin-top: var(--espacio-6);
 }
 
-/* Los dos botones de descarga, del mismo ancho y con el texto centrado, para
-   que queden como un par alineado. */
 .contacto__descargas .boton {
   flex: 1 1 0;
-  min-width: 11rem;
-  max-width: 14rem;
-  text-align: center;
+  min-width: 12rem;
+  max-width: 16rem;
 }
 
-/* La ubicación se atenúa: los iconos accionables (correo, LinkedIn) mandan. */
-.contacto--iconos li:last-child {
-  color: var(--color-texto-suave);
-}
+@media (min-width: 60rem) {
+  #contacto {
+    padding-block: var(--espacio-8);
+    align-items: end;
+  }
 
-/* Direccion de correo ensamblada por JavaScript. El enlace de contacto es
-   ahora un icono, asi que la direccion se reserva para la impresion: oculta
-   en pantalla y visible en el PDF (ver @media print). */
-.contacto__correo-direccion {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
+  #contacto .seccion__etiqueta {
+    position: static;
+  }
 
-/* ==========================================================================
-   15. Revelado al hacer scroll
-   ========================================================================== */
-
-/* Sin JavaScript no existe la clase "js" en <html>: el contenido se ve
-   entero desde el principio, sin depender de que un IntersectionObserver
-   llegue a ejecutarse. */
-html.js [data-revelar] {
-  opacity: 0;
-  transform: translateY(1rem);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-html.js [data-revelar].es-visible {
-  opacity: 1;
-  transform: none;
+  #contacto .seccion__titulo {
+    font-size: clamp(3rem, 1rem + 4vw, 5rem);
+  }
 }
 
 /* ==========================================================================
@@ -821,24 +1232,28 @@ html.js [data-revelar].es-visible {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: var(--espacio-3);
+  gap: var(--espacio-4);
+  max-width: 40rem;
+  margin-inline: auto;
   padding: var(--espacio-6) var(--espacio-5);
-  text-align: center;
 }
 
 .error404__codigo {
   margin: 0;
-  color: var(--color-acento);
   font-family: var(--fuente-titulo);
   font-size: var(--escala-6);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--color-acento);
 }
 
 .error404__titulo {
   margin: 0;
-  font-family: var(--fuente-titulo);
   font-size: var(--escala-5);
+  letter-spacing: -0.03em;
 }
 
 .error404__texto {
@@ -850,196 +1265,94 @@ html.js [data-revelar].es-visible {
    17. Impresion
    ========================================================================== */
 
-/* ==========================================================================
-   Proyectos solidarios
-   ========================================================================== */
-
-.proyectos__enlaces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-3) var(--espacio-5);
-  margin-top: var(--espacio-4);
-  margin-bottom: var(--espacio-5);
-}
-
-.proyecto {
-  border-top: 1px solid var(--color-borde);
-  padding-block: var(--espacio-5);
-}
-
-.proyecto:last-of-type {
-  border-bottom: 1px solid var(--color-borde);
-}
-
-.proyecto__resumen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--espacio-2) var(--espacio-4);
-  cursor: pointer;
-  list-style: none;
-}
-
-.proyecto__resumen::-webkit-details-marker {
-  display: none;
-}
-
-.proyecto__resumen::after {
-  content: "+";
-  margin-inline-start: auto;
-  color: var(--color-acento);
-  font-weight: 600;
-}
-
-.proyecto[open] > .proyecto__resumen::after {
-  content: "–";
-}
-
-.proyecto__nombre {
-  font-weight: 600;
-}
-
-.proyecto__fecha {
-  color: var(--color-texto-suave);
-}
-
-.proyecto__estado {
-  font-size: var(--escala-1);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--color-acento);
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  padding: 0.15em 0.7em;
-  line-height: 1.5;
-}
-
-.proyecto__detalle {
-  margin-top: var(--espacio-3);
-}
-
-.proyecto__detalle > p + p {
-  margin-top: var(--espacio-3);
-}
-
-.proyecto__meta {
-  color: var(--color-texto-suave);
-}
-
-.proyecto__enlace {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-3) var(--espacio-5);
-}
-
-.proyecto__icono {
-  font-size: 1.15rem;
-  line-height: 1;
-}
-
-/* Enlaces representados por su logotipo (Instagram, LinkedIn, correo). */
-.icono-social {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-acento);
-}
-
-.icono-social svg {
-  width: 1.6rem;
-  height: 1.6rem;
-  fill: currentColor;
-  display: block;
-}
-
-.icono-social:hover,
-.icono-social:focus-visible {
-  color: var(--color-texto);
-}
-
-/* Texto reservado para la impresion: oculto en pantalla, visible en papel
-   (el correo y el LinkedIn deben leerse en el PDF, donde un icono no sirve). */
-.solo-impresion {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.contacto--iconos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espacio-3) var(--espacio-4);
-}
-
-.contacto--iconos li + li {
-  margin-top: 0;
-}
-
-/* Fotos dentro de cada proyecto: rejilla de dos columnas que se apila en
-   pantallas estrechas. Todas las imagenes se recortan a 4:3 para que la
-   cuadricula quede regular. */
-.proyecto__fotos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--espacio-3);
-  margin: var(--espacio-4) 0 0;
-}
-
-.proyecto__fotos img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-  background: var(--color-superficie);
-}
-
-@media (max-width: 560px) {
-  .proyecto__fotos {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Salida de "Imprimir" / "Guardar como PDF": documento sobrio en tema
-   claro, sin cromo de navegacion ni animaciones, en las menos paginas
-   posibles sin cortar ningun bloque a la mitad.
-
-   Sobre el correo: no hace falta forzar nada aqui. protegerCorreo()
-   (assets/js/app.js) ensambla la direccion en el DOM al cargar la
-   pagina, antes de que exista ninguna interaccion del usuario, asi que
-   cuando se imprime ya esta en el HTML igual que el resto del texto y
-   sale en el PDF sin necesidad de reglas adicionales. */
+/* "Imprimir" / "Guardar como PDF": documento sobrio en tema claro, sin
+   cromo de navegacion, bandas ni animaciones, en las menos paginas posibles
+   sin cortar ningun bloque a la mitad. */
 @media print {
 
-  /* Los desplegables de Proyectos se imprimen abiertos para que el PDF
-     exportado muestre todo el contenido, esten o no abiertos en pantalla. */
-  .proyecto > .proyecto__detalle {
-    display: block !important;
+  :root {
+    color-scheme: light !important;
+    --color-fondo: #FFFFFF !important;
+    --color-superficie: #FFFFFF !important;
+    --color-texto: #13232B !important;
+    --color-texto-suave: #4A5D63 !important;
+    --color-acento: #0E4F55 !important;
+    --color-borde: #CBD6D3 !important;
+    --color-banda: #FFFFFF !important;
+    --color-banda-texto: #13232B !important;
+    --color-banda-suave: #4A5D63 !important;
+
+    --escala-3: 9.5pt;
+    --escala-4: 11pt;
+    --escala-5: 13pt;
+    --escala-6: 22pt;
+    --espacio-2: 0.4rem;
+    --espacio-3: 0.5rem;
+    --espacio-4: 0.6rem;
+    --espacio-5: 0.7rem;
+    --espacio-6: 0.6rem;
+    --espacio-7: 0.8rem;
+    --espacio-8: 0.8rem;
   }
-  .proyecto__resumen::after {
-    content: "" !important;
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
-  /* Prácticas: en papel se imprimen abiertas, sin el +/– ni los logos. */
-  .practicas > .puestos-compactos {
-    display: block !important;
+
+  body {
+    font-size: 9.5pt;
+    line-height: 1.35;
   }
-  .practicas__resumen::after {
-    content: "" !important;
-  }
-  .practicas__logos {
+
+  .cabecera,
+  .saltar,
+  .boton,
+  .proyecto__fotos,
+  .puesto__logo,
+  .practicas__logos,
+  .icono-social svg {
     display: none !important;
   }
 
-  /* En papel, correo y LinkedIn se muestran como texto legible (un icono
-     clicable no sirve impreso); los logotipos se ocultan. */
+  /* Sin bandas de color en papel. */
+  .inicio,
+  #contacto {
+    box-shadow: none !important;
+    clip-path: none !important;
+    background: none !important;
+  }
+
+  /* Desplegables siempre abiertos, sin el signo +/x. */
+  .proyecto > .proyecto__detalle,
+  .practicas > .puestos-compactos {
+    display: block !important;
+  }
+
+  .proyecto__resumen::after,
+  .practicas__resumen::after {
+    content: none !important;
+  }
+
+  .practicas {
+    border: 0;
+    background: none;
+  }
+
+  .practicas__resumen,
+  .puestos-compactos {
+    padding-inline: 0;
+  }
+
+  .proyecto__icono {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+
+  /* Correo y LinkedIn como texto legible. */
   .solo-impresion,
   .contacto__correo-direccion {
     position: static !important;
@@ -1051,93 +1364,20 @@ html.js [data-revelar].es-visible {
     white-space: normal !important;
     color: var(--color-texto-suave) !important;
   }
-  .icono-social svg {
-    display: none !important;
+
+  .icono-social {
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
   }
 
-  /* Las fotos de proyectos no se imprimen: mantienen el CV en PDF compacto. */
-  .proyecto__fotos {
-    display: none !important;
+  /* Evidencia visible del todo, sin depender del scroll. */
+  .puesto__evidencia {
+    background: none !important;
+    font-size: var(--escala-3);
+    padding-inline: 0;
   }
 
-  /* Los logotipos de empresa tampoco: en papel bastan los nombres en texto. */
-  .puesto__logo {
-    display: none !important;
-  }
-
-  /* Tema claro siempre, gane quien gane la especificidad: el selector de
-     atributo del tema oscuro (:root[data-tema="oscuro"]) y el de
-     preferencia de sistema tienen mas o igual especificidad que un
-     :root a secas, asi que solo "!important" garantiza que este bloque
-     se imponga tanto si el usuario eligio oscuro a mano como si lo trae
-     el sistema. */
-  :root {
-    color-scheme: light !important;
-    --color-fondo: #FFFFFF !important;
-    --color-superficie: #F2F5F9 !important;
-    --color-texto: #0F2338 !important;
-    --color-texto-suave: #4E5F72 !important;
-    --color-acento: #0F4C7A !important;
-    --color-borde: #CBD4DF !important;
-
-    /* La escala tipografica y el espaciado grande estan pensados para
-       pantalla ancha; en papel sobran. Se comprimen aqui, en los
-       tokens, para que se propaguen a todos los componentes que ya los
-       consumen sin tener que retocar cada selector. */
-    --escala-4: 11pt;
-    --escala-5: 13pt;
-    --escala-6: 20pt;
-    --espacio-2: 0.4rem;
-    --espacio-3: 0.6rem;
-    --espacio-4: 0.6rem;
-    --espacio-5: 0.7rem;
-    --espacio-6: 0.5rem;
-    --espacio-7: 0.7rem;
-    --espacio-8: 0.7rem;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  /* Riesgo principal de esta tarea: las secciones con [data-revelar] solo
-     reciben la clase "es-visible" cuando su IntersectionObserver dispara
-     al hacer scroll (assets/js/app.js). Si se imprime sin haber hecho
-     scroll, "html.js [data-revelar]" (mas especifico que un selector de
-     atributo suelto) las deja con opacity:0 y saldrian en blanco. Solo
-     "!important" gana esa pelea de especificidad sin duplicar el
-     selector "html.js". */
-  [data-revelar] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Cromo de navegacion e interaccion: fuera. La cabecera entera
-     (marca, navegacion y controles de idioma/tema) y el enlace de
-     saltar al contenido no aportan nada en papel. El nombre ya vuelve a
-     aparecer como titular en el inicio, asi que no se pierde. */
-  .cabecera,
-  .saltar {
-    display: none;
-  }
-
-  /* Botones de descarga del CV y llamada a la accion "Hablemos": son
-     interaccion, no informacion del CV (el correo, LinkedIn, fechas y
-     enlaces de verificacion siguen visibles en el texto). */
-  .boton {
-    display: none;
-  }
-
-  body {
-    font-size: 9.25pt;
-    line-height: 1.3;
-  }
-
-  /* Retrato mas pequeno y junto al texto para no gastar una pagina
-     entera de alto solo en la cabecera del CV. */
   .inicio {
     grid-template-columns: minmax(0, 1fr) 4.5rem;
     align-items: start;
@@ -1145,32 +1385,49 @@ html.js [data-revelar].es-visible {
     padding-block: 0;
   }
 
+  .inicio__nombre {
+    max-width: none;
+    letter-spacing: -0.02em;
+  }
+
   .inicio__retrato {
+    order: 0;
     max-width: 4.5rem;
   }
 
-  /* La columna de etiqueta junto al cuerpo ahorra la linea entera que
-     ocuparia la etiqueta si quedara apilada encima del cuerpo. */
-  .seccion {
+  .seccion,
+  #contacto {
     grid-template-columns: 8rem minmax(0, 1fr);
     gap: var(--espacio-4);
     padding-block: var(--espacio-6);
   }
 
-  .seccion--ultima {
-    padding-bottom: var(--espacio-6);
+  .seccion__etiqueta {
+    position: static !important;
   }
 
-  /* Dos columnas tambien en papel: hay sitio de sobra en el ancho de
-     una pagina y se reduce el numero de paginas. */
+  #contacto .seccion__titulo {
+    font-size: var(--escala-5);
+  }
+
+  .linea-tiempo {
+    padding-left: 0;
+  }
+
+  .linea-tiempo::before,
+  .puesto::before {
+    display: none;
+  }
+
+  .puesto + .puesto {
+    margin-top: var(--espacio-5);
+  }
+
   .areas,
   .certificados {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Nada se corta a la mitad: cada puesto, certificado, area, idioma y
-     titulacion se trata como un bloque indivisible. Rompe la pagina
-     antes o despues del bloque completo, nunca en medio. */
   .puesto,
   .puesto-compacto,
   .certificado,
@@ -1181,8 +1438,6 @@ html.js [data-revelar].es-visible {
     page-break-inside: avoid;
   }
 
-  /* Un titulo nunca se queda solo al final de una pagina, separado del
-     texto que le sigue. */
   h1, h2, h3, h4,
   .seccion__titulo {
     break-after: avoid;
@@ -1194,9 +1449,6 @@ html.js [data-revelar].es-visible {
     widows: 3;
   }
 
-  /* Las URL no son clicables en papel: se muestran en texto para que la
-     credencial se pueda verificar sin el navegador. No afecta al correo
-     (es un enlace "mailto:", no "http"). */
   a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-weight: 400;
