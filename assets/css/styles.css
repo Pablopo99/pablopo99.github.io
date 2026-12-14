@@ -1,9 +1,7 @@
 /* Estilos del CV — rediseño de diciembre de 2026
 
-   Idea: un consultor subraya la evidencia. Papel neutro, tinta y verde
-   petróleo; un único color de rotulador (amarillo marcador) reservado para
-   lo que se quiere que el lector recuerde: los logros de cada puesto y el
-   proyecto en curso. La portada y el contacto son bandas de color pleno que
+   Papel neutro, tinta y verde petróleo, con un único acento amarillo
+   reservado para las llamadas a la acción y las etiquetas de estado. La portada y el contacto son bandas de color pleno que
    abren y cierran el documento. */
 
 /* ==========================================================================
@@ -49,13 +47,6 @@
   --color-banda: #0E4F55;
   --color-banda-texto: #EEF4F2;
   --color-banda-suave: #B5CDCA;
-  /* Trazo del rotulador sobre la evidencia */
-  --marcador-trazo: linear-gradient(
-    transparent 8%,
-    var(--color-marcador) 8%,
-    var(--color-marcador) 92%,
-    transparent 92%
-  );
 
   /* Tipografia */
   --fuente-titulo: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -98,14 +89,6 @@
   --color-banda: #0E3F44;
   --color-banda-texto: #EEF4F2;
   --color-banda-suave: #A9C6C2;
-  /* De noche el rotulador es un trazo bajo y translucido: el texto sigue
-     siendo claro y legible encima. */
-  --marcador-trazo: linear-gradient(
-    transparent 55%,
-    rgb(242 201 76 / 0.38) 55%,
-    rgb(242 201 76 / 0.38) 92%,
-    transparent 92%
-  );
 }
 
 @media (prefers-color-scheme: dark) {
@@ -121,12 +104,6 @@
     --color-banda: #0E3F44;
     --color-banda-texto: #EEF4F2;
     --color-banda-suave: #A9C6C2;
-    --marcador-trazo: linear-gradient(
-      transparent 55%,
-      rgb(242 201 76 / 0.38) 55%,
-      rgb(242 201 76 / 0.38) 92%,
-      transparent 92%
-    );
   }
 }
 
@@ -445,7 +422,7 @@ a:hover {
   color: var(--color-fondo);
 }
 
-/* Dentro de las bandas de color: el principal es el rotulador. */
+/* Dentro de las bandas de color: el principal va en amarillo. */
 .inicio .boton,
 #contacto .boton {
   background-color: var(--color-marcador);
@@ -759,28 +736,14 @@ a:hover {
   height: 2rem;
 }
 
-/* Evidencia: la frase de logro, subrayada con rotulador. Es un elemento en
-   linea para que el trazo siga cada renglon; se dibuja de izquierda a
-   derecha, renglon a renglon, cuando el puesto entra en pantalla. */
-.puesto > p:nth-last-child(2) {
-  margin-bottom: var(--espacio-4);
-}
-
+/* Evidencia: la frase de logro de cada puesto, en negrita y sin fondo. */
 .puesto__evidencia {
-  display: inline;
-  padding-inline: 0.15em;
   font-family: var(--fuente-titulo);
-  font-size: var(--escala-3);
   font-weight: 600;
-  line-height: 1.75;
-  background-image: var(--marcador-trazo);
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-  transition: background-size 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s;
 }
 
-html.js .puesto[data-revelar]:not(.es-visible) .puesto__evidencia {
-  background-size: 0% 100%;
+.puesto p.puesto__evidencia {
+  margin-top: var(--espacio-4);
 }
 
 /* Practicas universitarias plegadas. */
@@ -1369,13 +1332,6 @@ html.js .puesto[data-revelar]:not(.es-visible) .puesto__evidencia {
     width: auto !important;
     height: auto !important;
     border: 0 !important;
-  }
-
-  /* Evidencia visible del todo, sin depender del scroll. */
-  .puesto__evidencia {
-    background: none !important;
-    font-size: var(--escala-3);
-    padding-inline: 0;
   }
 
   .inicio {
